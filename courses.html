@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Courses — ILEEDEE Trading Academy</title>
+  <meta name="description" content="Structured trading courses from foundations to advanced trade management." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">IT</span>
+        <span>ILEE'S T-ACADEMY</span>
+      </a>
+      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="courses.html" class="active">Courses</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="nav-cta">
+        <a href="login.html" class="btn btn-ghost btn-sm" id="nav-login">Log in</a>
+        <a href="signup.html" class="btn btn-primary btn-sm" id="nav-signup">Get started</a>
+        <a href="dashboard.html" class="btn btn-outline btn-sm hidden" id="nav-dashboard">Dashboard</a>
+        <a href="#" class="btn btn-ghost btn-sm hidden" id="nav-logout">Log out</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <h1>Courses</h1>
+        <p>Clear progression. Watch videos, complete assignments, build real skill.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="courses-grid">
+          <article class="course-card">
+            <div class="course-thumb">
+              <span class="course-level">Beginner</span>
+            </div>
+            <div class="course-body">
+              <h3>Foundations of Trading</h3>
+              <div class="course-meta">
+                <span>12 lessons</span>
+                <span>≈ 4.5 hrs</span>
+              </div>
+              <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">
+                Everything a new trader needs before risking real capital: structure, candlesticks, support/resistance,
+                basic risk rules, and journaling.
+              </p>
+              <ul
+                style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 1.25rem; padding-left: 1.1rem; list-style: disc;">
+                <li>Market structure & trends</li>
+                <li>Candlestick language</li>
+                <li>Key levels & zones</li>
+                <li>Position sizing basics</li>
+              </ul>
+              <div class="course-footer">
+                <span class="course-price">From ₦15,000</span>
+                <a href="payment.html" class="btn btn-primary btn-sm">Unlock</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="course-card">
+            <div class="course-thumb" style="background: linear-gradient(135deg, #1a2433, #0f3a2e);">
+              <span class="course-level">Intermediate</span>
+            </div>
+            <div class="course-body">
+              <h3>Price Action Mastery</h3>
+              <div class="course-meta">
+                <span>18 lessons</span>
+                <span>≈ 7 hrs</span>
+              </div>
+              <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">
+                Deeper structure work, liquidity concepts, and high-probability setups you can actually mark and trade.
+              </p>
+              <ul
+                style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 1.25rem; padding-left: 1.1rem; list-style: disc;">
+                <li>Liquidity </li>
+                <li>Order flow concepts</li>
+                <li> Smart money concept</li>
+                <li> Malaysia support and resistance (mSNR) </li>
+                <li> EMS </li>
+                <li>Setup selection filters</li>
+                <li>Chart assignment series</li>
+              </ul>
+              <div class="course-footer">
+                <span class="course-price">Full access</span>
+                <a href="payment.html" class="btn btn-primary btn-sm">Unlock</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="course-card">
+            <div class="course-thumb" style="background: linear-gradient(135deg, #1e1a2e, #0d2e28);">
+              <span class="course-level">Advanced</span>
+            </div>
+            <div class="course-body">
+              <h3>Trade Management Lab</h3>
+              <div class="course-meta">
+                <span>10 lessons</span>
+                <span>≈ 3.5 hrs</span>
+              </div>
+              <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">
+                How to manage winners and losers once you’re in a trade — the skill that separates survivors from the
+                rest.
+              </p>
+              <ul
+                style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 1.25rem; padding-left: 1.1rem; list-style: disc;">
+                <li>Scaling in & out</li>
+                <li>Trailing & partials</li>
+                <li>Drawdown protocols</li>
+                <li>Multi-timeframe management</li>
+              </ul>
+              <div class="course-footer">
+                <span class="course-price">Full access</span>
+                <a href="payment.html" class="btn btn-primary btn-sm">Unlock</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div style="margin-top: 3.5rem; text-align: center; max-width: 520px; margin-left: auto; margin-right: auto;">
+          <h2 style="font-size: 1.4rem; margin-bottom: 0.75rem;">How access works</h2>
+          <p style="color: var(--text-muted); margin-bottom: 1.5rem;">
+            Create a free account → log in → pay once to unlock the video library and assignments. Full access is
+            ₦45,000. Foundations only is ₦15,000.
+          </p>
+          <a href="signup.html" class="btn btn-primary">Create free account</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <span class="logo-mark">IT</span>
+            <span>ILEEDEE Academy</span>
+          </a>
+          <p>Practical trading education focused on process, risk and consistency.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Learn</h4>
+          <a href="courses.html">Courses</a>
+          <a href="about.html">About</a>
+          <a href="signup.html">Get started</a>
+        </div>
+        <div class="footer-col">
+          <h4>Account</h4>
+          <a href="login.html">Log in</a>
+          <a href="dashboard.html">Dashboard</a>
+          <a href="contact.html">Support</a>
+        </div>
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <a href="contact.html">Contact</a>
+          <a href="https://x.com" target="_blank" rel="noopener">X (Twitter)</a>
+          <a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Ilee's Trading Academy. All rights reserved.</span>
+        <span>Built for serious students.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+
+</html>

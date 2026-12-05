@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — ILEEDEE Trading Academy</title>
+  <meta name="description" content="Reach the instructor via email, WhatsApp, Facebook or X." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">IT</span>
+        <span>ILEE'S T-ACADEMY</span>
+      </a>
+      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="courses.html">Courses</a>
+        <a href="contact.html" class="active">Contact</a>
+      </nav>
+      <div class="nav-cta">
+        <a href="login.html" class="btn btn-ghost btn-sm" id="nav-login">Log in</a>
+        <a href="signup.html" class="btn btn-primary btn-sm" id="nav-signup">Get started</a>
+        <a href="dashboard.html" class="btn btn-outline btn-sm hidden" id="nav-dashboard">Dashboard</a>
+        <a href="#" class="btn btn-ghost btn-sm hidden" id="nav-logout">Log out</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <h1>Get in touch</h1>
+          <p>Questions about the academy, lessons, or your assignments? Reach me directly through any of these channels.
+          </p>
+
+          <div class="contact-channels">
+            <a href="mailto:weirdghoost@gmail.com" class="channel">
+              <div class="channel-icon">✉</div>
+              <div>
+                <div class="channel-label">Email</div>
+                <div class="channel-value"> </div>
+              </div>
+            </a>
+
+            <a href="https://wa.me/2349155315026" target="_blank" rel="noopener" class="channel">
+              <div class="channel-icon">💬</div>
+              <div>
+                <div class="channel-label">WhatsApp</div>
+                <div class="channel-value"></div>
+              </div>
+            </a>
+
+            <a href="https://www.facebook.com/isaac.ileedee" target="_blank" rel="noopener" class="channel">
+              <div class="channel-icon"></div>
+              <div>
+                <div class="channel-label">Facebook</div>
+                <div class="channel-value"></div>
+              </div>
+            </a>
+
+            <a href="https://x.com/IleedeeI" target="_blank" rel="noopener" class="channel">
+              <div class="channel-icon">𝕏</div>
+              <div>
+                <div class="channel-label">X (Twitter)</div>
+                <div class="channel-value">יִצְחָקy
+
+                </div>
+              </div>
+            </a>
+          </div>
+
+          <p style="margin-top: 2rem; font-size: 0.9rem; color: var(--text-muted);">
+            Replace the placeholder links and numbers with your real contact details before going live.
+          </p>
+        </div>
+
+        <div class="contact-form-card">
+          <h2 style="font-size: 1.25rem; margin-bottom: 0.4rem;">Send a message</h2>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">
+            Prefer the form? I’ll reply by email.
+          </p>
+
+          <form id="contact-form" novalidate>
+            <div class="form-group">
+              <label for="c-name">Name</label>
+              <input type="text" id="c-name" name="name" placeholder="Your name" required />
+              <div class="form-error" id="c-name-error"></div>
+            </div>
+            <div class="form-group">
+              <label for="c-email">Email</label>
+              <input type="email" id="c-email" name="email" placeholder="you@example.com" required />
+              <div class="form-error" id="c-email-error"></div>
+            </div>
+            <div class="form-group">
+              <label for="c-message">Message</label>
+              <textarea id="c-message" name="message" rows="5" placeholder="How can I help?" required></textarea>
+              <div class="form-error" id="c-message-error"></div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Send message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <span class="logo-mark">IT</span>
+            <span>ILEEDEE Academy</span>
+          </a>
+          <p>Practical trading education focused on process, risk and consistency.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Learn</h4>
+          <a href="courses.html">Courses</a>
+          <a href="about.html">About</a>
+          <a href="signup.html">Get started</a>
+        </div>
+        <div class="footer-col">
+          <h4>Account</h4>
+          <a href="login.html">Log in</a>
+          <a href="dashboard.html">Dashboard</a>
+          <a href="contact.html">Support</a>
+        </div>
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <a href="contact.html">Contact</a>
+          <a href="https://x.com" target="_blank" rel="noopener">X (Twitter)</a>
+          <a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Ilee's Trading Academy. All rights reserved.</span>
+        <span>Built for serious students.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
