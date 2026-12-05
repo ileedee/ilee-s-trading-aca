@@ -343,8 +343,17 @@ select {
 }
 
 @keyframes pulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.5; transform: scale(0.85); }
+
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.5;
+    transform: scale(0.85);
+  }
 }
 
 .chart-placeholder {
@@ -906,7 +915,7 @@ select {
   letter-spacing: -0.02em;
 }
 
-.contact-info > p {
+.contact-info>p {
   color: var(--text-muted);
   margin-bottom: 2rem;
   max-width: 380px;
@@ -1076,11 +1085,25 @@ select {
 }
 
 /* ========== UTILITIES ========== */
-.text-center { text-align: center; }
-.mt-1 { margin-top: 0.5rem; }
-.mt-2 { margin-top: 1rem; }
-.mb-2 { margin-bottom: 1rem; }
-.hidden { display: none !important; }
+.text-center {
+  text-align: center;
+}
+
+.mt-1 {
+  margin-top: 0.5rem;
+}
+
+.mt-2 {
+  margin-top: 1rem;
+}
+
+.mb-2 {
+  margin-bottom: 1rem;
+}
+
+.hidden {
+  display: none !important;
+}
 
 .alert {
   padding: 0.85rem 1rem;
@@ -1135,6 +1158,7 @@ select {
 }
 
 @media (max-width: 720px) {
+
   /* Hamburger visible */
   .menu-toggle {
     display: block;
@@ -1234,8 +1258,13 @@ select {
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 @media (max-width: 420px) {
@@ -1436,4 +1465,72 @@ select {
   .plan-grid {
     grid-template-columns: 1fr;
   }
+}
+
+
+/* video update */
+/* Video modal */
+.video-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.video-modal.hidden {
+  display: none;
+}
+
+.video-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+}
+
+.video-modal-box {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  background: #0b0f14;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  z-index: 1;
+}
+
+.video-modal-close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.75rem;
+  z-index: 2;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-size: 1.4rem;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.video-modal-frame {
+  position: relative;
+  padding-top: 56.25%;
+  /* 16:9 */
+}
+
+.video-modal-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video-item {
+  cursor: pointer;
 }

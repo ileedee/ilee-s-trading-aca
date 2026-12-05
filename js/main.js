@@ -11,17 +11,17 @@
     full: {
       id: 'full',
       name: 'Full Academy Access',
-      price: 45000,
+      price: 100000,
       currency: 'NGN',
-      label: '₦45,000',
+      label: '₦100,000',
       description: 'All courses, videos, assignments and future updates.'
     },
     foundations: {
       id: 'foundations',
       name: 'Foundations Only',
-      price: 15000,
+      price: 50000,
       currency: 'NGN',
-      label: '₦15,000',
+      label: '₦50,000',
       description: 'Foundations of Trading course only.'
     }
   };
@@ -81,14 +81,14 @@
 
   function isDashboardPage() {
     return /dashboard\.html$/i.test(window.location.pathname) ||
-           window.location.pathname.endsWith('/dashboard.html') ||
-           !!$('#panel-videos');
+      window.location.pathname.endsWith('/dashboard.html') ||
+      !!$('#panel-videos');
   }
 
   function isPaymentPage() {
     return /payment\.html$/i.test(window.location.pathname) ||
-           window.location.pathname.endsWith('/payment.html') ||
-           !!$('#payment-form');
+      window.location.pathname.endsWith('/payment.html') ||
+      !!$('#payment-form');
   }
 
   // ---------- Mobile nav ----------
@@ -451,7 +451,7 @@
   // ---------- Form helpers ----------
   function showError(id, msg) {
     const el = document.getElementById(id + '-error') ||
-               document.querySelector('[data-error="' + id + '"]');
+      document.querySelector('[data-error="' + id + '"]');
     if (el) {
       el.textContent = msg;
       el.classList.add('show');
@@ -492,4 +492,39 @@
     initPayment();
     initContact();
   });
+})();
+
+
+
+// video update
+// Video modal
+(function initVideoModal() {
+  const modal = document.getElementById('video-modal');
+  const frame = document.getElementById('video-frame');
+  const closeBtn = document.getElementById('video-modal-close');
+  if (!modal || !frame) return;
+
+  function openVideo(url) {
+    // add autoplay
+    const src = url.includes('?') ? url + '&autoplay=1' : url + '?autoplay=1';
+    frame.src = src;
+    modal.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeVideo() {
+    frame.src = '';
+    modal.classList.add('hidden');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('.video-item[data-video]').forEach(item => {
+    item.addEventListener('click', () => {
+      const url = item.getAttribute('data-video');
+      if (url) openVideo(url);
+    });
+  });
+
+  if (closeBtn) closeBtn.addEventListener('click', closeVideo);
+  modal.querySelector('.video-modal-backdrop')?.addEventListener('click', closeVideo);
 })();
