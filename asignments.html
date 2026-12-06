@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Assignments - SkillSphere</title>
+  <link rel="stylesheet" href="css/assignments.css" />
+</head>
+<body>
+  <div class="page-container">
+    <header class="topbar">
+      <a href="dashboard.html" class="logo">ILEE'S T-ACADEMY</a>
+      <a href="dashboard.html" class="back-link">← Back to Dashboard</a>
+    </header>
+
+    <main>
+      <h1>My Assignments</h1>
+      <p class="subtitle">View your assignments and upload your work here.</p>
+
+      <!-- LIST OF ASSIGNMENTS -->
+      <div id="assignments-list">
+        <p>Loading assignments...</p>
+      </div>
+
+      <!-- UPLOAD SECTION -->
+      <div class="upload-card">
+        <h2>Submit Assignment</h2>
+        <form id="upload-form">
+          <div class="form-group">
+            <label for="assignment-select">Select Assignment</label>
+            <select id="assignment-select" required>
+              <option value="">-- Choose an assignment --</option>
+              <option value="assignment-01">Screenshot or annotated chart showing higher highs/lows and a clear range. Label the key levels.</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="student-name">Your Full Name</label>
+            <input type="text" id="student-name" placeholder="e.g. John Doe" required />
+          </div>
+
+          <div class="form-group">
+            <label for="assignment-file">Upload File (PDF, DOC, Image)</label>
+            <input type="file" id="assignment-file" accept=".pdf,.doc,.docx,.jpg,.png" required />
+            <small>Max 10MB</small>
+          </div>
+
+          <p id="upload-error" class="form-error"></p>
+          <p id="upload-success" style="color: green;"></p>
+
+          <button type="submit" class="btn-primary">Upload Assignment</button>
+        </form>
+      </div>
+
+      <!-- MY SUBMISSIONS -->
+      <div class="submissions-section">
+        <h2>My Submissions</h2>
+        <div id="submissions-list">
+          <p>No submissions yet.</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/assignments.js"></script>
+</body>
+</html>
