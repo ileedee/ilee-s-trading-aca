@@ -133,39 +133,56 @@
       });
     });
 
+
+
+
     function copyAccount() {
       navigator.clipboard.writeText('9155315026');
       alert('OPAY 9155315026 copied!');
     }
 
+
+    // payment gatepass JavaScript
+
+    // Auto-fill email from logged-in user and lock it
+    (async () => {
+      const { data } = await supabaseClient.auth.getSession();
+      const user = data?.session?.user;
+      if (!user) { window.location.href = 'login.html'; return; }
+      const emailEl = document.getElementById('payer-email');
+      emailEl.value = user.email;
+      emailEl.readOnly = true;
+      const nameEl = document.getElementById('payer-name');
+      if (user.user_metadata?.full_name) nameEl.value = user.user_metadata.full_name;
+    })();
+
     document.getElementById('pay-button').addEventListener('click', async () => {
+      const { data } = await supabaseClient.auth.getSession();
+      const user = data?.session?.user;
       const name = document.getElementById('payer-name').value.trim();
-      const email = document.getElementById('payer-email').value.trim();
+      const email = user ? user.email : document.getElementById('payer-email').value.trim();
       const file = document.getElementById('receipt-file').files[0];
       const status = document.getElementById('pay-status');
       if (!name || !email || !file) { status.textContent = 'Please enter name, email and upload your receipt.'; return; }
       status.textContent = 'Uploading receipt... Please wait.';
-
       try {
         const fileName = Date.now() + '_' + file.name.replace(/\s+/g, '_');
         const { error: upErr } = await supabaseClient.storage.from('receipts').upload(fileName, file);
         if (upErr) throw upErr;
         const { data: urlData } = supabaseClient.storage.from('receipts').getPublicUrl(fileName);
-
-        const { error: dbErr } = await supabaseClient.from('payments').insert([{
-          full_name: name, email: email, plan: selectedPlan,
+        const { error: dbErr } = await supabaseClient.from('payments').insert({
+          user_id: user ? user.id : null,
+          full_name: name, email: email.toLowerCase(), plan: selectedPlan,
           amount: selectedPrice, receipt_url: urlData.publicUrl, status: 'pending'
-        }]);
+        });
         if (dbErr) throw dbErr;
-
         document.getElementById('payment-form-area').classList.add('hidden');
         document.getElementById('payment-success').classList.remove('hidden');
-        document.getElementById('success-message').textContent = 'Thank you ' + name + '! Your ' + selectedName + ' payment of ₦' + selectedPrice.toLocaleString() + ' receipt has been received. We will confirm it in OPAY and unlock your access.';
+        document.getElementById('success-message').textContent = 'Thank you ' + name + '! Your payment is awaiting approval from admin. You will get access once it is approved.';
         setTimeout(() => window.location.href = 'dashboard.html', 5000);
-      } catch (e) {
-        status.textContent = 'Error: ' + e.message;
-      }
+      } catch (e) { status.textContent = 'Error: ' + e.message; }
     });
+
   </script>
 </body>
 
