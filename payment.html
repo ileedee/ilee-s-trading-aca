@@ -113,6 +113,35 @@
   <script src="js/supabase.js"></script>
   <!-- <script src="js/main.js"></script> -->
   <script>
+
+    // If already approved, don't show payment page again - one-time payment
+    (async () => {
+      const { data } = await supabaseClient.auth.getSession();
+      const user = data?.session?.user;
+      if (!user) { window.location.href = 'login.html'; return; }
+
+      const { data: payment } = await supabaseClient
+        .from('payments')
+        .select('status')
+        .eq('email', user.email.toLowerCase())
+        .order('created_at', { ascending: false })
+        .limit(1)
+        .maybeSingle();
+
+      if (payment?.status === 'approved') {
+        // Already paid - go straight to dashboard
+        window.location.href = 'dashboard.html';
+        return;
+      }
+
+      if (payment?.status === 'pending') {
+        // Already paid, waiting for approval - don't let them pay again
+        document.getElementById('payment-form-area').classList.add('hidden');
+        document.getElementById('payment-success').classList.remove('hidden');
+        document.getElementById('success-message').textContent = 'You already submitted your receipt. Your payment is awaiting approval. You will get access once it is approved.';
+      }
+    })();
+
     // Keep your plan logic, but update amount correctly
     let selectedPlan = 'foundations';
     let selectedPrice = 50000;
