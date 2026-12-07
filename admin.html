@@ -1,90 +1,144 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin - ILEEDEE</title>
-  <link rel="stylesheet" href="css/styles.css">
-  <style>
-    .admin-card { background:#fff; border:1px solid #eee; border-radius:12px; padding:1rem; margin-bottom:1rem; display:flex; gap:1rem; align-items:center; flex-wrap:wrap; }
-    .admin-card img { width:80px; height:80px; object-fit:cover; border-radius:8px; border:1px solid #ddd; }
-    .badge-pending { background:#fff3cd; color:#856404; padding:4px 10px; border-radius:20px; font-size:0.85rem; font-weight:bold; }
-    .badge-approved { background:#d4edda; color:#155724; padding:4px 10px; border-radius:20px; font-size:0.85rem; font-weight:bold; }
-    .badge-rejected { background:#f8d7da; color:#721c24; padding:4px 10px; border-radius:20px; font-size:0.85rem; font-weight:bold; }
-    .filter-btn { padding:0.5rem 1rem; border:1px solid #ddd; background:#fff; border-radius:20px; cursor:pointer; }
-    .filter-btn.active { background:#111; color:#fff; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - ILEEDEE</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .admin-card {
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 12px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .admin-card img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+
+        .badge-pending {
+            background: #fff3cd;
+            color: #856404;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        .badge-approved {
+            background: #d4edda;
+            color: #155724;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        .badge-rejected {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1rem;
+            border: 1px solid #ddd;
+            background: #fff;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        .filter-btn.active {
+            background: #111;
+            color: #fff;
+        }
+    </style>
 </head>
+
 <body>
-  <header class="site-header">
-    <div class="container nav">
-      <a href="index.html" class="logo"><span class="logo-icon">₦</span> ILEEDEE</a>
-      <nav class="nav-links">
-        <a href="dashboard.html">Dashboard</a>
-        <a href="index.html" id="admin-logout">Logout</a>
-      </nav>
-    </div>
-  </header>
+    <header class="site-header">
+        <div class="container nav">
+            <a href="index.html" class="logo"><span class="logo-icon">₦</span> ILEEDEE</a>
+            <nav class="nav-links">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="index.html" id="admin-logout">Logout</a>
+            </nav>
+        </div>
+    </header>
 
-  <main class="container" style="max-width:900px; padding:2rem 1rem;">
-    <h2>Admin - Payment Approvals</h2>
-    <p id="admin-status">Loading payments...</p>
+    <main class="container" style="max-width:900px; padding:2rem 1rem;">
+        <h2>Admin - Payment Approvals</h2>
+        <p id="admin-status">Loading payments...</p>
 
-    <div style="display:flex; gap:0.5rem; margin:1.5rem 0; flex-wrap:wrap;">
-      <button class="filter-btn active" onclick="setFilter('pending', this)">Pending</button>
-      <button class="filter-btn" onclick="setFilter('approved', this)">Approved</button>
-      <button class="filter-btn" onclick="setFilter('rejected', this)">Rejected</button>
-      <button class="filter-btn" onclick="setFilter('all', this)">All</button>
-    </div>
+        <div style="display:flex; gap:0.5rem; margin:1.5rem 0; flex-wrap:wrap;">
+            <button class="filter-btn active" onclick="setFilter('pending', this)">Pending</button>
+            <button class="filter-btn" onclick="setFilter('approved', this)">Approved</button>
+            <button class="filter-btn" onclick="setFilter('rejected', this)">Rejected</button>
+            <button class="filter-btn" onclick="setFilter('all', this)">All</button>
+        </div>
 
-    <div id="payments-list"></div>
-  </main>
+        <div id="payments-list"></div>
+    </main>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="js/supabase.js"></script>
-  <script>
-    let currentFilter = 'pending';
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script>
+        let currentFilter = 'pending';
 
-    // --- CHANGE THIS TO YOUR ADMIN EMAIL ---
-    const ADMIN_EMAIL = 'weirdghoost@gmail.com';
+        // --- CHANGE THIS TO YOUR ADMIN EMAIL ---
+        const ADMIN_EMAIL = 'weirdghoost@gmail.com';
 
-    async function checkAdmin() {
-      const { data: { user } } = await supabaseClient.auth.getUser();
-      if (!user) { window.location.href = 'login.html'; return null; }
-      if (user.email !== ADMIN_EMAIL) {
-        document.body.innerHTML = '<div style="text-align:center;padding:3rem;"><h2>Access Denied</h2><p>Only admin can view this page.</p><a href="dashboard.html">Go to Dashboard</a></div>';
-        return null;
-      }
-      return user;
-    }
+        async function checkAdmin() {
+            const { data: { user } } = await supabaseClient.auth.getUser();
+            if (!user) { window.location.href = 'login.html'; return null; }
+            if (user.email !== ADMIN_EMAIL) {
+                document.body.innerHTML = '<div style="text-align:center;padding:3rem;"><h2>Access Denied</h2><p>Only admin can view this page.</p><a href="dashboard.html">Go to Dashboard</a></div>';
+                return null;
+            }
+            return user;
+        }
 
-    function setFilter(filter, btn) {
-      currentFilter = filter;
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      loadPayments();
-    }
+        function setFilter(filter, btn) {
+            currentFilter = filter;
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            loadPayments();
+        }
 
-    async function loadPayments() {
-      const user = await checkAdmin();
-      if (!user) return;
+        async function loadPayments() {
+            const user = await checkAdmin();
+            if (!user) return;
 
-      let query = supabaseClient.from('payments').select('*').order('created_at', { ascending: false });
-      if (currentFilter !== 'all') query = query.eq('status', currentFilter);
+            let query = supabaseClient.from('payments').select('*').order('created_at', { ascending: false });
+            if (currentFilter !== 'all') query = query.eq('status', currentFilter);
 
-      const { data, error } = await query;
-      const list = document.getElementById('payments-list');
-      const statusEl = document.getElementById('admin-status');
+            const { data, error } = await query;
+            const list = document.getElementById('payments-list');
+            const statusEl = document.getElementById('admin-status');
 
-      if (error) { statusEl.textContent = 'Error: ' + error.message; return; }
-      if (!data || data.length === 0) {
-        statusEl.textContent = 'No ' + currentFilter + ' payments.';
-        list.innerHTML = '';
-        return;
-      }
+            if (error) { statusEl.textContent = 'Error: ' + error.message; return; }
+            if (!data || data.length === 0) {
+                statusEl.textContent = 'No ' + currentFilter + ' payments.';
+                list.innerHTML = '';
+                return;
+            }
 
-      statusEl.textContent = data.length + ' payment(s) found';
-      list.innerHTML = data.map(p => `
+            statusEl.textContent = data.length + ' payment(s) found';
+            list.innerHTML = data.map(p => `
         <div class="admin-card">
           <a href="${p.receipt_url}" target="_blank">
             <img src="${p.receipt_url}" onerror="this.src='https://via.placeholder.com/80?text=Receipt'">
@@ -102,23 +156,41 @@
           </div>
         </div>
       `).join('');
-    }
 
-    async function updateStatus(id, newStatus) {
-      if (!confirm('Are you sure you want to ' + newStatus + ' this payment?')) return;
-      const { error } = await supabaseClient.from('payments').update({ status: newStatus }).eq('id', id);
-      if (error) { alert('Error: ' + error.message); return; }
-      alert('Payment ' + newStatus);
-      loadPayments();
-    }
+        }
 
-    document.getElementById('admin-logout').addEventListener('click', async (e) => {
-      e.preventDefault();
-      await supabaseClient.auth.signOut();
-      window.location.href = 'login.html';
-    });
+        async function updateStatus(id, newStatus) {
+            if (!confirm('Are you sure you want to ' + newStatus + ' this payment?')) return;
 
-    loadPayments();
-  </script>
+            // Get the student's email first, so we can email them
+            const { data: payment } = await supabaseClient
+                .from('payments')
+                .select('email, full_name')
+                .eq('id', id)
+                .single();
+
+            const { error } = await supabaseClient.from('payments').update({ status: newStatus }).eq('id', id);
+            if (error) { alert('Error: ' + error.message); return; }
+
+            // If approved, send email automatically
+            if (newStatus === 'approved' && payment?.email) {
+                await supabaseClient.functions.invoke('send-approval-email', {
+                    body: { email: payment.email, name: payment.full_name }
+                });
+            }
+
+            alert('Payment ' + newStatus);
+            loadPayments();
+        }
+
+        document.getElementById('admin-logout').addEventListener('click', async (e) => {
+            e.preventDefault();
+            await supabaseClient.auth.signOut();
+            window.location.href = 'login.html';
+        });
+
+        loadPayments();
+    </script>
 </body>
+
 </html>
