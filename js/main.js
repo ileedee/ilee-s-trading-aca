@@ -27,42 +27,42 @@
   };
 
   // ---------- Helpers ----------
-  const $ = (sel, ctx = document) => ctx.querySelector(sel);
-  const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
+  // const $ = (sel, ctx = document) => ctx.querySelector(sel);
+  // const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
 
-  function getUsers() {
-    try {
-      return JSON.parse(localStorage.getItem('ita_users') || '[]');
-    } catch {
-      return [];
-    }
-  }
+  // function getUsers() {
+  //   try {
+  //     return JSON.parse(localStorage.getItem('ita_users') || '[]');
+  //   } catch {
+  //     return [];
+  //   }
+  // }
 
-  function saveUsers(users) {
-    localStorage.setItem('ita_users', JSON.stringify(users));
-  }
+  // function saveUsers(users) {
+  //   localStorage.setItem('ita_users', JSON.stringify(users));
+  // }
 
-  function getSession() {
-    try {
-      return JSON.parse(localStorage.getItem('ita_session') || 'null');
-    } catch {
-      return null;
-    }
-  }
+  // function getSession() {
+  //   try {
+  //     return JSON.parse(localStorage.getItem('ita_session') || 'null');
+  //   } catch {
+  //     return null;
+  //   }
+  // }
 
-  function setSession(user) {
-    if (user) {
-      localStorage.setItem('ita_session', JSON.stringify({
-        id: user.id,
-        name: user.name,
-        email: user.email,
-        paid: !!user.paid,
-        plan: user.plan || null
-      }));
-    } else {
-      localStorage.removeItem('ita_session');
-    }
-  }
+  // function setSession(user) {
+  //   if (user) {
+  //     localStorage.setItem('ita_session', JSON.stringify({
+  //       id: user.id,
+  //       name: user.name,
+  //       email: user.email,
+  //       paid: !!user.paid,
+  //       plan: user.plan || null
+  //     }));
+  //   } else {
+  //     localStorage.removeItem('ita_session');
+  //   }
+  // }
 
   function updateUserPaid(userId, planId) {
     const users = getUsers();
@@ -81,14 +81,14 @@
 
   function isDashboardPage() {
     return /dashboard\.html$/i.test(window.location.pathname) ||
-      window.location.pathname.endsWith('/dashboard.html') ||
-      !!$('#panel-videos');
+           window.location.pathname.endsWith('/dashboard.html') ||
+           !!$('#panel-videos');
   }
 
   function isPaymentPage() {
     return /payment\.html$/i.test(window.location.pathname) ||
-      window.location.pathname.endsWith('/payment.html') ||
-      !!$('#payment-form');
+           window.location.pathname.endsWith('/payment.html') ||
+           !!$('#payment-form');
   }
 
   // ---------- Mobile nav ----------
@@ -179,11 +179,11 @@
       if (!terms) { showError('terms', 'You must accept the terms'); valid = false; }
       if (!valid) return;
 
-      const users = getUsers();
-      if (users.some(u => u.email === email)) {
-        showAlert(form, 'An account with this email already exists.', 'error');
-        return;
-      }
+      // const users = getUsers();
+      // if (users.some(u => u.email === email)) {
+      //   showAlert(form, 'An account with this email already exists.', 'error');
+      //   return;
+      // }
 
       const newUser = {
         id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
@@ -451,7 +451,7 @@
   // ---------- Form helpers ----------
   function showError(id, msg) {
     const el = document.getElementById(id + '-error') ||
-      document.querySelector('[data-error="' + id + '"]');
+               document.querySelector('[data-error="' + id + '"]');
     if (el) {
       el.textContent = msg;
       el.classList.add('show');
@@ -492,39 +492,4 @@
     initPayment();
     initContact();
   });
-})();
-
-
-
-// video update
-// Video modal
-(function initVideoModal() {
-  const modal = document.getElementById('video-modal');
-  const frame = document.getElementById('video-frame');
-  const closeBtn = document.getElementById('video-modal-close');
-  if (!modal || !frame) return;
-
-  function openVideo(url) {
-    // add autoplay
-    const src = url.includes('?') ? url + '&autoplay=1' : url + '?autoplay=1';
-    frame.src = src;
-    modal.classList.remove('hidden');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeVideo() {
-    frame.src = '';
-    modal.classList.add('hidden');
-    document.body.style.overflow = '';
-  }
-
-  document.querySelectorAll('.video-item[data-video]').forEach(item => {
-    item.addEventListener('click', () => {
-      const url = item.getAttribute('data-video');
-      if (url) openVideo(url);
-    });
-  });
-
-  if (closeBtn) closeBtn.addEventListener('click', closeVideo);
-  modal.querySelector('.video-modal-backdrop')?.addEventListener('click', closeVideo);
 })();

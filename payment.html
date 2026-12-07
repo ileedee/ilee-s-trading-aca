@@ -1,164 +1,172 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Payment - ILEEDEE Trading Academy</title>
-<link rel="stylesheet" href="css/styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment - ILEEDEE Trading Academy</title>
+  <link rel="stylesheet" href="css/styles.css">
 </head>
+
 <body>
-<header class="site-header">
-  <div class="container nav">
-    <a href="index.html" class="logo"><span class="logo-icon">₦</span> ILEEDEE</a>
-    <nav class="nav-links">
-      <a href="index.html">Home</a>
-      <a href="courses.html">Courses</a>
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
-      <a href="login.html" class="btn btn-ghost btn-sm">Login</a>
-    </nav>
-  </div>
-</header>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" class="logo"><span class="logo-icon">₦</span> ILEEDEE</a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="courses.html">Courses</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html" class="btn btn-ghost btn-sm">Login</a>
+      </nav>
+    </div>
+  </header>
 
-<main class="container">
-  <div id="payment-form-area">
-    <h2>Choose Your Plan</h2>
-    <p>Start your trading journey today. One-time payment, no hidden fees.</p>
+  <main class="container">
+    <div id="payment-form-area">
+      <h2>Choose Your Plan</h2>
+      <p>Start your trading journey today. One-time payment, no hidden fees.</p>
 
-    <!-- PLANS - SAME IDS/CLASSES AS YOURS -->
-    <div class="plan-grid">
-      <div class="plan-card active" data-plan="foundations" data-price="50000" data-name="Foundations Only">
-        <h3>Foundations Only</h3>
-        <div class="plan-price">₦50,000</div>
-        <p class="plan-desc">Core beginner track only. Upgrade later if you want the full library.</p>
-        <ul class="plan-features">
-          <li>✓ Foundations of Trading</li>
-          <li>✓ Basic assignments</li>
-          <li>✗ Advanced courses locked</li>
-        </ul>
+      <!-- PLANS - SAME IDS/CLASSES AS YOURS -->
+      <div class="plan-grid">
+        <div class="plan-card active" data-plan="foundations" data-price="50000" data-name="Foundations Only">
+          <h3>Foundations Only</h3>
+          <div class="plan-price">₦50,000</div>
+          <p class="plan-desc">Core beginner track only. Upgrade later if you want the full library.</p>
+          <ul class="plan-features">
+            <li>✓ Foundations of Trading</li>
+            <li>✓ Basic assignments</li>
+            <li>✗ Advanced courses locked</li>
+          </ul>
+        </div>
+
+        <div class="plan-card" data-plan="full" data-price="100000" data-name="Full Academy Access">
+          <h3>Full Academy Access</h3>
+          <div class="plan-price">₦100,000</div>
+          <p class="plan-desc">Full access to all courses, assignments + feedback.</p>
+          <ul class="plan-features">
+            <li>✓ Foundations of Trading</li>
+            <li>✓ Price Action Mastery</li>
+            <li>✓ Trade Management Lab</li>
+            <li>✓ Assignments + feedback</li>
+            <li>✓ Lifetime access to current content</li>
+          </ul>
+        </div>
       </div>
 
-      <div class="plan-card" data-plan="full" data-price="100000" data-name="Full Academy Access">
-        <h3>Full Academy Access</h3>
-        <div class="plan-price">₦100,000</div>
-        <p class="plan-desc">Full access to all courses, assignments + feedback.</p>
-        <ul class="plan-features">
-          <li>✓ Foundations of Trading</li>
-          <li>✓ Price Action Mastery</li>
-          <li>✓ Trade Management Lab</li>
-          <li>✓ Assignments + feedback</li>
-          <li>✓ Lifetime access to current content</li>
-        </ul>
+      <!-- BANK TRANSFER - SAME payment-summary CLASS -->
+      <div class="payment-summary">
+        <h3 style="margin-bottom:1rem;">Step 1: Transfer To This Account</h3>
+        <div class="summary-row"><span>Bank</span><strong>OPAY</strong></div>
+        <div class="summary-row"><span>Account Number</span><strong>9155315026</strong></div>
+        <div class="summary-row"><span>Account Name</span><strong>ILEEDEE ISAAC DUMALE</strong></div>
+        <div class="summary-row total"><span>Amount To Pay</span><strong id="bank-amount">₦50,000</strong></div>
+        <button type="button" class="btn btn-primary" onclick="copyAccount()" style="width:100%; margin-top:1rem;">Copy
+          Account Number</button>
+        <p style="font-size:0.9rem; margin-top:0.75rem;">Send the exact amount from your bank app, then do Step 2 below.
+        </p>
+      </div>
+
+      <!-- CONFIRM PAYMENT - SAME payment-summary CLASS -->
+      <div class="payment-summary">
+        <h3>Step 2: Confirm Your Payment</h3>
+        <div style="margin-top:1rem; text-align:left;">
+          <label>Full Name</label>
+          <input type="text" id="payer-name" placeholder="Name you used for payment"
+            style="width:100%; padding:0.75rem; margin:0.5rem 0 1rem; border-radius:8px; border:1px solid #ddd;">
+          <label>Your Email</label>
+          <input type="email" id="payer-email" placeholder="you@email.com"
+            style="width:100%; padding:0.75rem; margin:0.5rem 0 1rem; border-radius:8px; border:1px solid #ddd;">
+          <label>Upload Transfer Receipt</label>
+          <input type="file" id="receipt-file" accept="image/*,.pdf" style="width:100%; margin:0.5rem 0 1rem;">
+        </div>
+        <div class="summary-row"><span>Selected plan</span><strong id="summary-plan">Foundations Only</strong></div>
+        <div class="summary-row"><span>Payment method</span><strong>Bank Transfer - OPAY</strong></div>
+        <div class="summary-row total"><span>Total</span><strong id="summary-total">₦50,000</strong></div>
+        <button type="button" class="btn btn-primary btn-lg" id="pay-button">I Have Paid - Submit Receipt</button>
+        <p id="pay-status" style="margin-top:1rem;"></p>
       </div>
     </div>
 
-    <!-- BANK TRANSFER - SAME payment-summary CLASS -->
-    <div class="payment-summary">
-      <h3 style="margin-bottom:1rem;">Step 1: Transfer To This Account</h3>
-      <div class="summary-row"><span>Bank</span><strong>OPAY</strong></div>
-      <div class="summary-row"><span>Account Number</span><strong>9155315026</strong></div>
-      <div class="summary-row"><span>Account Name</span><strong>ILEEDEE ISAAC DUMALE</strong></div>
-      <div class="summary-row total"><span>Amount To Pay</span><strong id="bank-amount">₦50,000</strong></div>
-      <button type="button" class="btn btn-primary" onclick="copyAccount()" style="width:100%; margin-top:1rem;">Copy Account Number</button>
-      <p style="font-size:0.9rem; margin-top:0.75rem;">Send the exact amount from your bank app, then do Step 2 below.</p>
-    </div>
-
-    <!-- CONFIRM PAYMENT - SAME payment-summary CLASS -->
-    <div class="payment-summary">
-      <h3>Step 2: Confirm Your Payment</h3>
-      <div style="margin-top:1rem; text-align:left;">
-        <label>Full Name</label>
-        <input type="text" id="payer-name" placeholder="Name you used for payment" style="width:100%; padding:0.75rem; margin:0.5rem 0 1rem; border-radius:8px; border:1px solid #ddd;">
-        <label>Your Email</label>
-        <input type="email" id="payer-email" placeholder="you@email.com" style="width:100%; padding:0.75rem; margin:0.5rem 0 1rem; border-radius:8px; border:1px solid #ddd;">
-        <label>Upload Transfer Receipt</label>
-        <input type="file" id="receipt-file" accept="image/*,.pdf" style="width:100%; margin:0.5rem 0 1rem;">
+    <!-- SUCCESS - SAME IDS/CLASSES AS YOURS -->
+    <div id="payment-success" class="hidden">
+      <div class="payment-success-card">
+        <div class="success-icon">✓</div>
+        <h2>Receipt Received!</h2>
+        <p id="success-message">We will confirm your payment and unlock your access. You will be redirected to your
+          dashboard.</p>
+        <a href="dashboard.html" class="btn btn-primary">Go to Dashboard</a>
       </div>
-      <div class="summary-row"><span>Selected plan</span><strong id="summary-plan">Foundations Only</strong></div>
-      <div class="summary-row"><span>Payment method</span><strong>Bank Transfer - OPAY</strong></div>
-      <div class="summary-row total"><span>Total</span><strong id="summary-total">₦50,000</strong></div>
-      <button type="button" class="btn btn-primary btn-lg" id="pay-button">I Have Paid - Submit Receipt</button>
-      <p id="pay-status" style="margin-top:1rem;"></p>
     </div>
-  </div>
+  </main>
 
-  <!-- SUCCESS - SAME IDS/CLASSES AS YOURS -->
-  <div id="payment-success" class="hidden">
-    <div class="payment-success-card">
-      <div class="success-icon">✓</div>
-      <h2>Receipt Received!</h2>
-      <p id="success-message">We will confirm your payment and unlock your access. You will be redirected to your dashboard.</p>
-      <a href="dashboard.html" class="btn btn-primary">Go to Dashboard</a>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border:none; padding-top:0;">
+        <span>© 2026 ILEEDEE Trading Academy</span>
+        <span>Secure checkout via Bank Transfer</span>
+      </div>
     </div>
-  </div>
-</main>
+  </footer>
 
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-bottom" style="border:none; padding-top:0;">
-      <span>© 2026 ILEEDEE Trading Academy</span>
-      <span>Secure checkout via Bank Transfer</span>
-    </div>
-  </div>
-</footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase.js"></script>
+  <!-- <script src="js/main.js"></script> -->
+  <script>
+    // Keep your plan logic, but update amount correctly
+    let selectedPlan = 'foundations';
+    let selectedPrice = 50000;
+    let selectedName = 'Foundations Only';
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<!-- <script src="js/supabase.js"></script> -->
-<!-- <script src="js/main.js"></script> -->
-<script>
-// Keep your plan logic, but update amount correctly
-let selectedPlan = 'foundations';
-let selectedPrice = 50000;
-let selectedName = 'Foundations Only';
+    document.querySelectorAll('.plan-card').forEach(card => {
+      card.addEventListener('click', () => {
+        document.querySelectorAll('.plan-card').forEach(c => c.classList.remove('active'));
+        card.classList.add('active');
+        selectedPlan = card.dataset.plan;
+        selectedPrice = parseInt(card.dataset.price);
+        selectedName = card.dataset.name;
+        const formatted = '₦' + selectedPrice.toLocaleString();
+        document.getElementById('bank-amount').textContent = formatted;
+        document.getElementById('summary-plan').textContent = selectedName;
+        document.getElementById('summary-total').textContent = formatted;
+        document.getElementById('pay-button').textContent = 'I Have Paid - Submit Receipt (' + formatted + ')';
+      });
+    });
 
-document.querySelectorAll('.plan-card').forEach(card => {
-  card.addEventListener('click', () => {
-    document.querySelectorAll('.plan-card').forEach(c => c.classList.remove('active'));
-    card.classList.add('active');
-    selectedPlan = card.dataset.plan;
-    selectedPrice = parseInt(card.dataset.price);
-    selectedName = card.dataset.name;
-    const formatted = '₦' + selectedPrice.toLocaleString();
-    document.getElementById('bank-amount').textContent = formatted;
-    document.getElementById('summary-plan').textContent = selectedName;
-    document.getElementById('summary-total').textContent = formatted;
-    document.getElementById('pay-button').textContent = 'I Have Paid - Submit Receipt (' + formatted + ')';
-  });
-});
+    function copyAccount() {
+      navigator.clipboard.writeText('9155315026');
+      alert('OPAY 9155315026 copied!');
+    }
 
-function copyAccount() {
-  navigator.clipboard.writeText('9155315026');
-  alert('OPAY 9155315026 copied!');
-}
+    document.getElementById('pay-button').addEventListener('click', async () => {
+      const name = document.getElementById('payer-name').value.trim();
+      const email = document.getElementById('payer-email').value.trim();
+      const file = document.getElementById('receipt-file').files[0];
+      const status = document.getElementById('pay-status');
+      if (!name || !email || !file) { status.textContent = 'Please enter name, email and upload your receipt.'; return; }
+      status.textContent = 'Uploading receipt... Please wait.';
 
-document.getElementById('pay-button').addEventListener('click', async () => {
-  const name = document.getElementById('payer-name').value.trim();
-  const email = document.getElementById('payer-email').value.trim();
-  const file = document.getElementById('receipt-file').files[0];
-  const status = document.getElementById('pay-status');
-  if (!name || !email || !file) { status.textContent = 'Please enter name, email and upload your receipt.'; return; }
-  status.textContent = 'Uploading receipt... Please wait.';
+      try {
+        const fileName = Date.now() + '_' + file.name.replace(/\s+/g, '_');
+        const { error: upErr } = await supabaseClient.storage.from('receipts').upload(fileName, file);
+        if (upErr) throw upErr;
+        const { data: urlData } = supabaseClient.storage.from('receipts').getPublicUrl(fileName);
 
-  try {
-    const fileName = Date.now() + '_' + file.name.replace(/\s+/g, '_');
-    const { error: upErr } = await supabaseClient.storage.from('receipts').upload(fileName, file);
-    if (upErr) throw upErr;
-    const { data: urlData } = supabaseClient.storage.from('receipts').getPublicUrl(fileName);
+        const { error: dbErr } = await supabaseClient.from('payments').insert([{
+          full_name: name, email: email, plan: selectedPlan,
+          amount: selectedPrice, receipt_url: urlData.publicUrl, status: 'pending'
+        }]);
+        if (dbErr) throw dbErr;
 
-    const { error: dbErr } = await supabaseClient.from('payments').insert([{
-      full_name: name, email: email, plan: selectedPlan,
-      amount: selectedPrice, receipt_url: urlData.publicUrl, status: 'pending'
-    }]);
-    if (dbErr) throw dbErr;
-
-    document.getElementById('payment-form-area').classList.add('hidden');
-    document.getElementById('payment-success').classList.remove('hidden');
-    document.getElementById('success-message').textContent = 'Thank you ' + name + '! Your ' + selectedName + ' payment of ₦' + selectedPrice.toLocaleString() + ' receipt has been received. We will confirm it in OPAY and unlock your access.';
-    setTimeout(() => window.location.href = 'dashboard.html', 5000);
-  } catch (e) {
-    status.textContent = 'Error: ' + e.message;
-  }
-});
-</script>
+        document.getElementById('payment-form-area').classList.add('hidden');
+        document.getElementById('payment-success').classList.remove('hidden');
+        document.getElementById('success-message').textContent = 'Thank you ' + name + '! Your ' + selectedName + ' payment of ₦' + selectedPrice.toLocaleString() + ' receipt has been received. We will confirm it in OPAY and unlock your access.';
+        setTimeout(() => window.location.href = 'dashboard.html', 5000);
+      } catch (e) {
+        status.textContent = 'Error: ' + e.message;
+      }
+    });
+  </script>
 </body>
+
 </html>
