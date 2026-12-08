@@ -173,12 +173,17 @@
             if (error) { alert('Error: ' + error.message); return; }
 
             // If approved, send email automatically
-            if (newStatus === 'approved' && payment?.email) {
+            // if (newStatus === 'approved' && payment?.email) {
+            //     await supabaseClient.functions.invoke('send-approval-email', {
+            //         body: { email: payment.email, name: payment.full_name }
+            //     });
+            // }
+            if (newStatus === 'approved') {
+                alert('DEBUG - Email from DB: ' + JSON.stringify(payment));
                 await supabaseClient.functions.invoke('send-approval-email', {
                     body: { email: payment.email, name: payment.full_name }
                 });
             }
-
             alert('Payment ' + newStatus);
             loadPayments();
         }
