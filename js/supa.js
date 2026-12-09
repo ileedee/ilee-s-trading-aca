@@ -63,59 +63,72 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // 2. Success - go to login page
-    alert('Account created! Now please log in.');
-    window.location.href = 'login.html';
-  });
+  //   alert('Account created! Now please log in.');
+  //   window.location.href = 'login.html';
+  // });
+
+  // 2. Send welcome email (don't block signup if email fails)
+  try {
+    await client.functions.invoke("send-welcome-email", {
+      body: { name: fullName, email: email }
+    });
+  } catch (err) {
+    console.log("Welcome email failed, but account created", err);
+  }
+
+  // 3. Success - go to login page
+  alert('Account created! Check your email for a welcome message! Now please log in.');
+  window.location.href = 'login.html';
 });
 
- // ========== LOGIN - for login.html ==========
+// ========== LOGIN - for login.html ==========
 document.addEventListener('DOMContentLoaded', () => {
-    const loginForm = document.getElementById('login-form');
-    if (!loginForm) return; // Not on login page, do nothing
-  
-    const client = window.supabaseClient || supabaseClient;
-  
-    loginForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-  
-      // Clear old errors
-      document.getElementById('email-error').textContent = '';
-      document.getElementById('password-error').textContent = '';
-  
-      const email = document.getElementById('email').value.trim();
-      const password = document.getElementById('password').value;
-  
-      let hasError = false;
-      if (!email) {
-        document.getElementById('email-error').textContent = 'Please enter your email.';
-        hasError = true;
-      }
-      if (!password) {
-        document.getElementById('password-error').textContent = 'Please enter your password.';
-        hasError = true;
-      }
-      if (hasError) return;
-  
-      const button = loginForm.querySelector('button[type="submit"]');
-      button.textContent = 'Logging in...';
-      button.disabled = true;
-  
-      // Authenticate with Supabase
-      const { data, error } = await client.auth.signInWithPassword({
-        email: email,
-        password: password
-      });
-  
-      if (error) {
-        // Show error under password field
-        document.getElementById('password-error').textContent = error.message;
-        button.textContent = 'Log in';
-        button.disabled = false;
-        return;
-      }
-  
-      // Success
-      console.log('Logged in:', data.user);
-      window.location.href = 'payment.html';
+  const loginForm = document.getElementById('login-form');
+  if (!loginForm) return; // Not on login page, do nothing
+
+  const client = window.supabaseClient || supabaseClient;
+
+  loginForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    // Clear old errors
+    document.getElementById('email-error').textContent = '';
+    document.getElementById('password-error').textContent = '';
+
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+
+    let hasError = false;
+    if (!email) {
+      document.getElementById('email-error').textContent = 'Please enter your email.';
+      hasError = true;
+    }
+    if (!password) {
+      document.getElementById('password-error').textContent = 'Please enter your password.';
+      hasError = true;
+    }
+    if (hasError) return;
+
+    const button = loginForm.querySelector('button[type="submit"]');
+    button.textContent = 'Logging in...';
+    button.disabled = true;
+
+    // Authenticate with Supabase
+    const { data, error } = await client.auth.signInWithPassword({
+      email: email,
+      password: password
     });
+
+    if (error) {
+      // Show error under password field
+      document.getElementById('password-error').textContent = error.message;
+      button.textContent = 'Log in';
+      button.disabled = false;
+      return;
+    }
+
+    // Success
+    console.log('Logged in:', data.user);
+    window.location.href = 'payment.html';
   });
+});

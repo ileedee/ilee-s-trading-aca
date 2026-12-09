@@ -172,5 +172,5 @@
     function clearErrors(form) { form.querySelectorAll('.form-error').forEach(el => { el.classList.remove('show'); el.textContent = ''; }); form.querySelectorAll('.alert').forEach(el => el.remove()); }
     function showAlert(form, msg, type) { if (!form || !form.prepend) return; const existing = form.querySelector('.alert'); if (existing) existing.remove(); const div = document.createElement('div'); div.className = 'alert alert-' + type; div.textContent = msg; form.prepend(div); }
     function escapeHtml(str) { const div = document.createElement('div'); div.textContent = str; return div.innerHTML; }
-    document.addEventListener('DOMContentLoaded', () => { initNav(); updateAuthUI(); initLogout(); initSignup(); initLogin(); initDashboard(); initPayment(); initContact(); });
+    document.addEventListener('DOMContentLoaded', () => { initNav(); updateAuthUI(); initLogout(); initDashboard(); initPayment(); });
 })();
