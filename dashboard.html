@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
+  <link rel="shortcut icon" href="/Img/IMG_9772.jpg" type="image/x-icon" />
 </head>
 
 <body>
@@ -92,91 +93,91 @@
               <p> 6 min 25sec · Foundations</p>
             </div>
           </div>
-          
-    <!-- Assignments panel -->
-    <div class="dash-panel hidden" id="panel-assignments">
-      <div class="panel">
-        <h2>Assignments</h2>
-        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.25rem;">
-          Complete the tasks and upload your work. Feedback comes from the instructor.
-        </p>
-        <div class="assignment-card">
-          <a href="assignments.html">
-            <h4>Assignment 1</h4>
-          </a>
-          <p>Screenshot or annotated chart showing higher highs/lows and a clear range. Label the key levels.</p>
-          <div class="assignment-meta">
-            <span class="status-badge status-pending">Pending</span>
-            <span style="font-size: 0.85rem; color: var(--text-muted);">Due: open</span>
+
+          <!-- Assignments panel -->
+          <div class="dash-panel hidden" id="panel-assignments">
+            <div class="panel">
+              <h2>Assignments</h2>
+              <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.25rem;">
+                Complete the tasks and upload your work. Feedback comes from the instructor.
+              </p>
+              <div class="assignment-card">
+                <a href="assignments.html">
+                  <h4>Assignment 1</h4>
+                </a>
+                <p>Screenshot or annotated chart showing higher highs/lows and a clear range. Label the key levels.</p>
+                <div class="assignment-meta">
+                  <span class="status-badge status-pending">Pending</span>
+                  <span style="font-size: 0.85rem; color: var(--text-muted);">Due: open</span>
+                </div>
+              </div>
+
+              <div class="assignment-card">
+                <h4>Assignment 2 — Journal template</h4>
+                <p>Fill the provided journal for 5 sample trades (demo or live). Include risk %, R-multiple and emotion
+                  notes.</p>
+                <div class="assignment-meta">
+                  <span class="status-badge status-pending">Pending</span>
+                  <span style="font-size: 0.85rem; color: var(--text-muted);">Due: open</span>
+                </div>
+              </div>
+
+              <div class="assignment-card">
+                <h4>Assignment 3 — Setup identification</h4>
+                <p>Find and annotate 3 valid price-action setups from the last two weeks of price on any major pair.</p>
+                <div class="assignment-meta">
+                  <span class="status-badge status-done">Submitted</span>
+                  <span style="font-size: 0.85rem; color: var(--text-muted);">Reviewed</span>
+                </div>
+              </div>
+
+              <h3 style="font-size: 1.05rem; margin: 1.75rem 0 0.85rem;">Submit new work</h3>
+              <div class="upload-zone" id="upload-zone">
+                <p>Drop file here or click to select</p>
+                <p style="font-size: 0.8rem; margin-top: 0.35rem;">PDF, PNG, JPG or ZIP · max 10 MB (demo)</p>
+                <input type="file" id="assignment-file" accept=".pdf,.png,.jpg,.jpeg,.zip" />
+              </div>
+              <div id="upload-status" class="mt-2"></div>
+            </div>
+          </div>
+
+          <!-- Progress panel -->
+          <div class="dash-panel hidden" id="panel-progress">
+            <div class="panel">
+              <h2>Your progress</h2>
+              <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">
+                Tracking is simulated for now. Once you connect a real backend this will update automatically.
+              </p>
+              <div style="display: grid; gap: 1rem;">
+                <div style="background: var(--bg-elevated); padding: 1rem 1.15rem; border-radius: var(--radius-sm);">
+                  <div style="display: flex; justify-content: space-between; margin-bottom: 0.4rem;">
+                    <span style="font-weight: 500;">Foundations of Trading</span>
+                    <span style="color: var(--accent); font-weight: 600;">40%</span>
+                  </div>
+                  <div style="height: 6px; background: var(--border); border-radius: 3px; overflow: hidden;">
+                    <div style="width: 40%; height: 100%; background: var(--accent);"></div>
+                  </div>
+                </div>
+                <div style="background: var(--bg-elevated); padding: 1rem 1.15rem; border-radius: var(--radius-sm);">
+                  <div style="display: flex; justify-content: space-between; margin-bottom: 0.4rem;">
+                    <span style="font-weight: 500;">Price Action Mastery</span>
+                    <span style="color: var(--text-muted); font-weight: 600;">0%</span>
+                  </div>
+                  <div style="height: 6px; background: var(--border); border-radius: 3px; overflow: hidden;">
+                    <div style="width: 0%; height: 100%; background: var(--accent);"></div>
+                  </div>
+                </div>
+                <div style="background: var(--bg-elevated); padding: 1rem 1.15rem; border-radius: var(--radius-sm);">
+                  <div style="display: flex; justify-content: space-between; margin-bottom: 0.4rem;">
+                    <span style="font-weight: 500;">Assignments completed</span>
+                    <span style="color: var(--accent); font-weight: 600;">1 / 3</span>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-
-        <div class="assignment-card">
-          <h4>Assignment 2 — Journal template</h4>
-          <p>Fill the provided journal for 5 sample trades (demo or live). Include risk %, R-multiple and emotion
-            notes.</p>
-          <div class="assignment-meta">
-            <span class="status-badge status-pending">Pending</span>
-            <span style="font-size: 0.85rem; color: var(--text-muted);">Due: open</span>
-          </div>
-        </div>
-
-        <div class="assignment-card">
-          <h4>Assignment 3 — Setup identification</h4>
-          <p>Find and annotate 3 valid price-action setups from the last two weeks of price on any major pair.</p>
-          <div class="assignment-meta">
-            <span class="status-badge status-done">Submitted</span>
-            <span style="font-size: 0.85rem; color: var(--text-muted);">Reviewed</span>
-          </div>
-        </div>
-
-        <h3 style="font-size: 1.05rem; margin: 1.75rem 0 0.85rem;">Submit new work</h3>
-        <div class="upload-zone" id="upload-zone">
-          <p>Drop file here or click to select</p>
-          <p style="font-size: 0.8rem; margin-top: 0.35rem;">PDF, PNG, JPG or ZIP · max 10 MB (demo)</p>
-          <input type="file" id="assignment-file" accept=".pdf,.png,.jpg,.jpeg,.zip" />
-        </div>
-        <div id="upload-status" class="mt-2"></div>
       </div>
-    </div>
-
-    <!-- Progress panel -->
-    <div class="dash-panel hidden" id="panel-progress">
-      <div class="panel">
-        <h2>Your progress</h2>
-        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">
-          Tracking is simulated for now. Once you connect a real backend this will update automatically.
-        </p>
-        <div style="display: grid; gap: 1rem;">
-          <div style="background: var(--bg-elevated); padding: 1rem 1.15rem; border-radius: var(--radius-sm);">
-            <div style="display: flex; justify-content: space-between; margin-bottom: 0.4rem;">
-              <span style="font-weight: 500;">Foundations of Trading</span>
-              <span style="color: var(--accent); font-weight: 600;">40%</span>
-            </div>
-            <div style="height: 6px; background: var(--border); border-radius: 3px; overflow: hidden;">
-              <div style="width: 40%; height: 100%; background: var(--accent);"></div>
-            </div>
-          </div>
-          <div style="background: var(--bg-elevated); padding: 1rem 1.15rem; border-radius: var(--radius-sm);">
-            <div style="display: flex; justify-content: space-between; margin-bottom: 0.4rem;">
-              <span style="font-weight: 500;">Price Action Mastery</span>
-              <span style="color: var(--text-muted); font-weight: 600;">0%</span>
-            </div>
-            <div style="height: 6px; background: var(--border); border-radius: 3px; overflow: hidden;">
-              <div style="width: 0%; height: 100%; background: var(--accent);"></div>
-            </div>
-          </div>
-          <div style="background: var(--bg-elevated); padding: 1rem 1.15rem; border-radius: var(--radius-sm);">
-            <div style="display: flex; justify-content: space-between; margin-bottom: 0.4rem;">
-              <span style="font-weight: 500;">Assignments completed</span>
-              <span style="color: var(--accent); font-weight: 600;">1 / 3</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    </div>
-    </div>
     </div>
   </main>
 
