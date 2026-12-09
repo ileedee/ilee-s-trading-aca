@@ -179,11 +179,11 @@
                     body: { email: payment.email, name: payment.full_name }
                 });
             }
-            // if (newStatus === 'approved') {
-            //     alert('DEBUG - Email from DB: ' + JSON.stringify(payment));
-            //     await supabaseClient.functions.invoke('send-approval-email', {
-            //         body: { email: payment.email, name: payment.full_name }
-            //     });
+            if (newStatus === 'approved') {
+                alert('DEBUG - Email from DB: ' + JSON.stringify(payment));
+                await supabaseClient.functions.invoke('send-approval-email', {
+                    body: { email: payment.email, name: payment.full_name }
+                });
             }
             alert('Payment ' + newStatus);
             loadPayments();
