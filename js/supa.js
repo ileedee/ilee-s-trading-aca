@@ -63,22 +63,24 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // 2. Success - go to login page
-  //   alert('Account created! Now please log in.');
-  //   window.location.href = 'login.html';
-  // });
+    // alert('Account created! Now please log in.');
+    // window.location.href = 'login.html';
+    // 2. Send welcome email (don't block signup if email fails)
+    try {
+      await client.functions.invoke("send-welcome-email", {
+        body: { name: fullName, email: email }
+      });
+    } catch (err) {
+      console.log("Welcome email failed, but account created", err);
+    }
 
-  // 2. Send welcome email (don't block signup if email fails)
-  try {
-    await client.functions.invoke("send-welcome-email", {
-      body: { name: fullName, email: email }
-    });
-  } catch (err) {
-    console.log("Welcome email failed, but account created", err);
-  }
+    // 3. Success - go to login page
+    alert('Account created! Check your email for a welcome message! Now please log in.');
+    window.location.href = 'login.html';
 
-  // 3. Success - go to login page
-  alert('Account created! Check your email for a welcome message! Now please log in.');
-  window.location.href = 'login.html';
+  });
+
+
 });
 
 // ========== LOGIN - for login.html ==========
