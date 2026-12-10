@@ -14,6 +14,8 @@
   <title>Payment - ILEEDEE Trading Academy</title>
   <link rel="stylesheet" href="css/styles.css">
   <link rel="shortcut icon" href="/Img/IMG_9772.jpg" type="image/x-icon" />
+  <link rel="stylesheet" href="css/plan.css">
+
 </head>
 
 <body>
@@ -32,6 +34,20 @@
 
   <main class="container">
     <div id="payment-form-area">
+      <!-- 30% OFF COUNTDOWN - PAYMENT PAGE ONLY -->
+      <div id="offer-banner">
+        <span class="offer-badge">30% OFF</span>
+        <div>
+          <strong>Year-End Offer — 30% OFF All Plans</strong>
+          <p>Offer ends Dec 31, 2026 at 11:59pm. Pay the discounted amount below.</p>
+        </div>
+        <div id="countdown">
+          <div><span id="cd-days">00</span><small>Days</small></div>
+          <div><span id="cd-hours">00</span><small>Hrs</small></div>
+          <div><span id="cd-mins">00</span><small>Mins</small></div>
+          <div><span id="cd-secs">00</span><small>Secs</small></div>
+        </div>
+      </div>
       <h2>Choose Your Plan</h2>
       <p>Start your trading journey today. One-time payment, no hidden fees.</p>
 
@@ -39,7 +55,10 @@
       <div class="plan-grid">
         <div class="plan-card active" data-plan="foundations" data-price="50000" data-name="Foundations Only">
           <h3>Foundations Only</h3>
-          <div class="plan-price">₦50,000</div>
+          <div class="plan-price"></div>
+          <!-- Foundations -->
+          <div class="plan-price"><s>₦50,000</s> <span class="discount-price">₦35,000</span></div>
+
           <p class="plan-desc">Core beginner track only. Upgrade later if you want the full library.</p>
           <ul class="plan-features">
             <li>✓ Foundations of Trading</li>
@@ -50,7 +69,12 @@
 
         <div class="plan-card" data-plan="full" data-price="100000" data-name="Full Academy Access">
           <h3>Full Academy Access</h3>
-          <div class="plan-price">₦100,000</div>
+          <div class="plan-price"></div>
+
+          <!-- Full Academy -->
+          <div class="plan-price"><s>₦100,000</s> <span class="discount-price">₦70,000</span></div>
+
+
           <p class="plan-desc">Full access to all courses, assignments + feedback.</p>
           <ul class="plan-features">
             <li>✓ Foundations of Trading</li>
@@ -221,6 +245,8 @@
     });
 
   </script>
+
+  <script src="js/discount.js"></script>
 </body>
 
 </html>
