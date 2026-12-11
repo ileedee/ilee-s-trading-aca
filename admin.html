@@ -100,6 +100,25 @@
         </div>
 
         <div id="payments-list"></div>
+
+        <!-- bulk message -->
+
+        <button id="send-bulk-btn" class="btn btn-primary">Send 30% OFF To All Signups</button>
+        <p id="bulk-status"></p>
+
+        <script>
+            document.getElementById('send-bulk-btn').addEventListener('click', async () => {
+                const status = document.getElementById('bulk-status');
+                status.textContent = 'Sending... please wait, do not close this page.';
+
+                const { data, error } = await supabaseClient.functions.invoke('supabase-functions-new-send-bulk-offer', {
+                    body: {}
+                });
+
+                if (error) status.textContent = 'Error: ' + error.message;
+                else status.textContent = `Done! Sent to ${data.sent} users. Total: ${data.total}`;
+            });
+        </script>
     </main>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -163,6 +182,9 @@
             ${p.status !== 'rejected' ? `<button class="btn btn-ghost" onclick="updateStatus('${p.id}', 'rejected')" style="border:1px solid #dc3545; color:#dc3545;">Reject ❌</button>` : ''}
           </div>
         </div>
+
+
+
       `).join('');
 
         }
