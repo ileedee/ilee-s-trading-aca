@@ -1,0 +1,13 @@
+
+#video-frame {
+
+    border: groove;
+
+    border-color: #00e0a8;
+    border-radius: 10px;
+
+}
+
+.hide {
+    display: none;
+}
