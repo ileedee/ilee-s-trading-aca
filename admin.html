@@ -119,7 +119,20 @@
                 else status.textContent = `Done! Sent to ${data.sent} users. Total: ${data.total}`;
             });
         </script>
+
+        <div style="margin:20px 0; padding:20px; border:1px solid #ddd; border-radius:12px;">
+            <h3>Notify Paid Students: New Video</h3>
+            <input type="text" id="video-title" placeholder="Video title e.g. Price Action Lesson 5"
+                style="width:100%; padding:12px; margin:10px 0;">
+            <textarea id="video-message"
+                placeholder="Message e.g. A new video is updated on the website, login to watch."
+                style="width:100%; padding:12px; margin:10px 0;"></textarea>
+            <button id="send-video-btn" class="btn btn-primary">Send To All Paid Students</button>
+            <p id="video-status" style="margin-top:10px;"></p>
+        </div>
     </main>
+
+
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/supabase.js"></script>
@@ -226,6 +239,7 @@
 
         loadPayments();
     </script>
+    <script src="js/newmessage.js"></script>
 </body>
 
 </html>
