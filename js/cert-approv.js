@@ -53,7 +53,19 @@ async function approveStudent(email, studentId) {
         cert_duration: duration
     });
 
+
+
     if (error) { alert(error.message); return; }
+
+    const { error: emailError } = await supabaseClient.functions.invoke(
+        'send-certificate-email',
+        { body: { studentId: studentId } }
+    );
+    if (emailError) {
+        const detail = await emailError.context?.text();
+        console.error('Email failed detail:', detail);
+    }
+
     alert('Certificate approved for ' + email + '\nCertificate No: ' + data);
     loadStudents();
 }
@@ -75,7 +87,3 @@ if (document.readyState === 'loading') {
 } else {
     loadStudents();
 }
-
-// loadPayments();
-// loadStudents();
-// </script>
