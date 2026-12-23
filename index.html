@@ -21,6 +21,14 @@
   <link rel="stylesheet" href="css/styles.css" />
   <link rel="shortcut icon" href="/Img/IMG_9772.jpg" type="image/x-icon" />
 
+  <!-- PROGRESSIVE WEB APP -->
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#0b1220">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Trading Made Easy">
 
 
 </head>
@@ -53,6 +61,11 @@
         <a href="#" class="btn btn-ghost btn-sm hidden" id="nav-logout">Log out</a>
       </div>
     </div>
+
+    <button id="installBtn"
+      style="display:none; background:#f5b301; color:#000; border:none; padding:14px 24px; border-radius:999px; font-weight:bold; cursor:pointer;">
+      📲 Download App
+    </button>
   </header>
 
   <main>
@@ -310,7 +323,7 @@
         <div class="footer-col">
           <h4>Connect</h4>
           <a href="contact.html">Contact</a>
-          <a href="https://x.com" target="_blank" rel="noopener">X (Twitter)</a>
+          <a href="https://x.com/IleedeeI" target="_blank" rel="noopener">X (Twitter)</a>
           <a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a>
         </div>
       </div>
@@ -325,6 +338,7 @@
   <script src="js/supabase.js"></script>
   <script src="js/main.js"></script>
   <script src="js/code.js"></script>
+  <script src="js/pwa.js"></script>
 </body>
 
 </html>
