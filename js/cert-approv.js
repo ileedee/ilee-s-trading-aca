@@ -69,6 +69,13 @@ async function revokeStudent(email) {
     loadStudents();
 }
 
+// Auto-load student list on page open
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', loadStudents);
+} else {
+    loadStudents();
+}
+
 // loadPayments();
 // loadStudents();
 // </script>

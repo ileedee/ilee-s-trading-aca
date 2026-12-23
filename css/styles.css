@@ -1889,3 +1889,86 @@ select {
     margin: 10mm
   }
 }
+
+
+/* ===== Certificate print: fit 1 A4 page ===== */
+@page {
+  size: A4 landscape;
+  margin: 0;
+}
+
+@media print {
+
+  html,
+  body.cert-body {
+    width: 297mm;
+    height: 210mm;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print,
+  .cert-actions {
+    display: none !important;
+  }
+
+  .certificate {
+    width: 297mm;
+    height: 210mm;
+    max-width: none;
+    margin: 0;
+    padding: 8mm;
+    box-sizing: border-box;
+    page-break-after: avoid;
+    page-break-inside: avoid;
+    overflow: hidden;
+  }
+
+  .cert-border {
+    height: 100%;
+    box-sizing: border-box;
+  }
+
+  .cert-inner {
+    height: 100%;
+    box-sizing: border-box;
+    padding: 10mm 14mm;
+    overflow: hidden;
+  }
+
+  .cert-inner h1 {
+    font-size: 34px;
+    margin: 8px 0;
+  }
+
+  .cert-inner h2 {
+    font-size: 36px;
+    margin: 6px 0;
+  }
+
+  .cert-text {
+    margin: 6px 0;
+    line-height: 1.35;
+  }
+
+  .cert-course {
+    margin: 6px 0;
+    line-height: 1.35;
+  }
+
+  .cert-meta {
+    margin: 12px 0;
+  }
+
+  .cert-signatures {
+    margin-top: 10px;
+  }
+
+  .cert-line,
+  .cert-name-line {
+    margin: 8px auto;
+  }
+}
