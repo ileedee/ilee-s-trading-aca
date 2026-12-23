@@ -103,6 +103,7 @@
 
         <!-- bulk message -->
 
+
         <button id="send-bulk-btn" class="btn btn-primary">Send 30% OFF To All Signups</button>
         <p id="bulk-status"></p>
 
@@ -130,12 +131,23 @@
             <button id="send-video-btn" class="btn btn-primary">Send To All Paid Students</button>
             <p id="video-status" style="margin-top:10px;"></p>
         </div>
+
+
+
+        <!-- CERTIFICATE OF COMPLETION -->
+        <section class="admin-cert" style="margin:20px 0; padding:20px; border:1px solid #ddd; border-radius:12px;">
+            <h2>Approve Certificate</h2>
+            <p>Enter duration only, then click Approve beside the student.</p>
+            <div id="studentList">Loading students...</div>
+        </section>
+
     </main>
 
 
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/supabase.js"></script>
+
     <script>
         let currentFilter = 'pending';
 
@@ -239,7 +251,9 @@
 
         loadPayments();
     </script>
+    <script src="js/cert-approv.js"></script>
     <script src="js/newmessage.js"></script>
+
 </body>
 
 </html>

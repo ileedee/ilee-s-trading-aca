@@ -87,6 +87,10 @@
             <a href="https://chat.whatsapp.com/CDq8AysE0S67UZ4ECA8ERF" target="_blank"> - <i
                 class="fa-brands fa-whatsapp"></i> Whatsapp Group</a>
           </nav>
+          <button id="certificateBtn" class="btn btn-primary">
+            Certificate of Completion
+          </button>
+
         </aside>
 
         <!-- <div class="dash-content">
@@ -425,6 +429,34 @@
   <script src="js/supabase.js"></script>
   <script src="js/main.js"></script>
   <script src="js/code.js"></script>
+  <script>
+    const certificateBtn = document.getElementById('certificateBtn');
+
+    if (certificateBtn) {
+      certificateBtn.addEventListener('click', async (e) => {
+        e.preventDefault();
+
+        const { data: { user } } = await supabaseClient.auth.getUser();
+        if (!user) { window.location.href = 'login.html'; return; }
+
+        const { data: profile, error } = await supabaseClient
+          .from('profiles')
+          .select('certificate_approved')
+          .eq('id', user.id)
+          .single();
+
+        if (error || !profile || profile.certificate_approved !== true) {
+          alert('TRAINING NOT COMPLETED YET');
+          return;
+        }
+
+        window.location.href = 'certificate.html';
+      });
+    }
+  </script>
+  <script src="js/cert-approv.js"></script>
+
+
 
 
   <!-- Video player modal -->

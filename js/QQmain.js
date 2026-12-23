@@ -91,58 +91,58 @@
       !!$('#payment-form');
   }
 
- // ---------- Mobile nav ----------
- function initNav() {
-  const toggle = $('.menu-toggle');
-  const nav = $('.nav');
-  if (!toggle || !nav) return;
+  // ---------- Mobile nav ----------
+  function initNav() {
+    const toggle = $('.menu-toggle');
+    const nav = $('.nav');
+    if (!toggle || !nav) return;
 
-  toggle.addEventListener('click', () => {
-    nav.classList.toggle('open');
-    toggle.setAttribute('aria-expanded', nav.classList.contains('open'));
-  });
-
-  $$('.nav-links a, .nav-cta a').forEach(link => {
-    link.addEventListener('click', () => {
-      nav.classList.remove('open');
-      toggle.setAttribute('aria-expanded', 'false');
+    toggle.addEventListener('click', () => {
+      nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', nav.classList.contains('open'));
     });
-  });
-}
 
-// ---------- Auth UI ----------
-function updateAuthUI() {
-  const session = getSession();
-  const loginBtn = $('#nav-login');
-  const signupBtn = $('#nav-signup');
-  const dashBtn = $('#nav-dashboard');
-  const logoutBtn = $('#nav-logout');
-
-  if (session) {
-    if (loginBtn) loginBtn.classList.add('hidden');
-    if (signupBtn) signupBtn.classList.add('hidden');
-    if (dashBtn) {
-      dashBtn.classList.remove('hidden');
-      dashBtn.textContent = (session.name || 'Student').split(' ')[0];
-    }
-    if (logoutBtn) logoutBtn.classList.remove('hidden');
-  } else {
-    if (loginBtn) loginBtn.classList.remove('hidden');
-    if (signupBtn) signupBtn.classList.remove('hidden');
-    if (dashBtn) dashBtn.classList.add('hidden');
-    if (logoutBtn) logoutBtn.classList.add('hidden');
+    $$('.nav-links a, .nav-cta a').forEach(link => {
+      link.addEventListener('click', () => {
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      });
+    });
   }
-}
 
-function initLogout() {
-  const btn = $('#nav-logout');
-  if (!btn) return;
-  btn.addEventListener('click', (e) => {
-    e.preventDefault();
-    setSession(null);
-    window.location.href = 'index.html';
-  });
-}
+  // ---------- Auth UI ----------
+  function updateAuthUI() {
+    const session = getSession();
+    const loginBtn = $('#nav-login');
+    const signupBtn = $('#nav-signup');
+    const dashBtn = $('#nav-dashboard');
+    const logoutBtn = $('#nav-logout');
+
+    if (session) {
+      if (loginBtn) loginBtn.classList.add('hidden');
+      if (signupBtn) signupBtn.classList.add('hidden');
+      if (dashBtn) {
+        dashBtn.classList.remove('hidden');
+        dashBtn.textContent = (session.name || 'Student').split(' ')[0];
+      }
+      if (logoutBtn) logoutBtn.classList.remove('hidden');
+    } else {
+      if (loginBtn) loginBtn.classList.remove('hidden');
+      if (signupBtn) signupBtn.classList.remove('hidden');
+      if (dashBtn) dashBtn.classList.add('hidden');
+      if (logoutBtn) logoutBtn.classList.add('hidden');
+    }
+  }
+
+  function initLogout() {
+    const btn = $('#nav-logout');
+    if (!btn) return;
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      setSession(null);
+      window.location.href = 'index.html';
+    });
+  }
 
   // ---------- Signup ----------
   function initSignup() {
@@ -160,13 +160,15 @@ function initLogout() {
 
       const nameEl = $('#name');
       const emailEl = $('#email');
+      const phoneEl = $('#phone');
       const passwordEl = $('#password');
       const confirmEl = $('#confirm');
       const termsEl = $('#terms');
-      if (!nameEl || !emailEl || !passwordEl || !confirmEl) return;
+      if (!nameEl || !emailEl || !phone || !passwordEl || !confirmEl) return;
 
       const name = nameEl.value.trim();
       const email = emailEl.value.trim().toLowerCase();
+      const phone = phoneEl.value.trim();
       const password = passwordEl.value;
       const confirm = confirmEl.value;
       const terms = termsEl ? termsEl.checked : false;
@@ -185,10 +187,13 @@ function initLogout() {
       //   return;
       // }
 
+
+
       const newUser = {
         id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
         name,
         email,
+        phone,
         password, // demo only
         paid: false,
         plan: null,

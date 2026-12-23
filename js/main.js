@@ -93,6 +93,8 @@
             showAlert(form, 'Account created. Redirecting…', 'success');
             setTimeout(() => { window.location.href = 'dashboard.html'; }, 800);
         });
+
+
     }
     function initLogin() {
         const form = $('#login-form'); if (!form) return;
@@ -115,7 +117,7 @@
         const user = await getSessionUser();
         if (!user) { window.location.href = 'login.html'; return; }
         const profile = await getProfile(user);
-        const displayName = profile?.full_name || user.user_metadata?.full_name || user.email || 'Student';
+        const displayName = profile?.full_name || user.user_metadata?.full_name || user.phone || user.email || 'Student';
         // Look by EMAIL first (fixes NULL user_id), then by user_id as backup
         let lastPayment = null;
         const r1 = await getClient().from('payments').select('status').eq('email', user.email.toLowerCase()).order('created_at', { ascending: false }).limit(1).maybeSingle();

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificate of Completion | Ilee's Trading Academy</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body class="cert-body">
+
+    <div class="cert-actions no-print">
+        <a href="dashboard.html" class="btn btn-outline">← Back to Dashboard</a>
+        <button onclick="window.print()" class="btn btn-primary">Download / Print PDF</button>
+    </div>
+
+    <main class="certificate" id="certificate">
+        <div class="cert-border">
+            <div class="cert-inner">
+
+                <p class="cert-academy">ILEE'S TRADING ACADEMY</p>
+                <p class="cert-sub">Trading Academy</p>
+
+                <div class="cert-line"></div>
+
+                <h1>CERTIFICATE OF COMPLETION</h1>
+                <p class="cert-presented">This certificate is proudly presented to</p>
+
+                <h2 id="studentName">STUDENT FULL NAME</h2>
+                <div class="cert-name-line"></div>
+
+                <p class="cert-text">
+                    In recognition of successful completion of<br>
+                    <strong>INTRODUCTION TO FOREX TRADING &amp; TECHNICAL ANALYSIS</strong>
+                </p>
+
+                <p class="cert-text small">
+                    Having completed all required training, assignments, and assessments, and
+                    demonstrating understanding of market structure, risk management, and trading discipline.
+                </p>
+
+                <p class="cert-course">
+                    <strong>Course Covered:</strong><br>
+                    Forex Basics, Candlesticks, Malaysia Support &amp; Resistance,
+                    Risk Management, Trading Psychology
+                </p>
+
+                <div class="cert-meta">
+                    <div><span>Date</span><strong id="certDate">--/--/----</strong></div>
+                    <div><span>Certificate No</span><strong id="certNo">I-TME-ACA-00</strong></div>
+                    <div><span>Duration</span><strong id="certDuration">-</strong></div>
+                </div>
+
+                <div class="cert-signatures">
+                    <div>
+                        <p class="cert-signature">IleeDee</p>
+                        <div class="sign-line"></div>
+                        <strong>ILEEDEE ISAAC DUMALE</strong>
+                        <span>Founder / Head Coach</span>
+                    </div>
+
+                    <div class="cert-seal">
+                        <div class="seal-circle">
+                            <span>ILEE'S</span>
+                            <strong>★</strong>
+                            <span>ACADEMY</span>
+                        </div>
+                        <span>Academy Stamp / Seal</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script>
+        async function loadCertificate() {
+            const { data: { user } } = await
+                supabaseClient.auth.getUser()
+            if (!user) { window.location.href = 'login.html'; return; }
+
+            const { data: profile, error } = await supabaseClient
+                .from('profiles')
+                .select('full_name, certificate_approved, certificate_no, certificate_date, certificate_duration')
+                .eq('id', user.id)
+                .single();
+
+            if (error || !profile || profile.certificate_approved !== true) {
+                alert('TRAINING NOT COMPLETED YET');
+                window.location.href = 'dashboard.html';
+                return;
+            }
+
+            document.getElementById('studentName').textContent =
+                (profile.full_name || 'STUDENT').toUpperCase();
+
+            document.getElementById('certNo').textContent =
+                profile.certificate_no || 'I-TME-ACA-00';
+
+            document.getElementById('certDuration').textContent =
+                profile.certificate_duration || '-';
+
+            if (profile.certificate_date) {
+                const d = new Date(profile.certificate_date);
+                document.getElementById('certDate').textContent =
+                    String(d.getDate()).padStart(2, '0') + '/' +
+                    String(d.getMonth() + 1).padStart(2, '0') + '/' +
+                    d.getFullYear();
+            }
+        }
+        loadCertificate();
+    </script>
+</body>
+
+</html>
