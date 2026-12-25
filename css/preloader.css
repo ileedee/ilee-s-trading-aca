@@ -1,0 +1,154 @@
+/* #preloader {
+    position: fixed;
+    inset: 0;
+    /* background: #071a33; */
+background: black;
+display: flex;
+align-items: center;
+justify-content: center;
+z-index: 99999;
+transition: opacity 0.6s ease,
+visibility 0.6s ease;
+}
+
+#preloader-logo {
+    width: 140px;
+    height: 140px;
+    object-fit: contain;
+    animation: logoAnim 1.4s ease-in-out infinite;
+}
+
+#preloader.hide {
+    opacity: 0;
+    visibility: hidden;
+}
+
+@keyframes logoAnim {
+    0% {
+        transform: scale(0.85) rotate(0deg);
+        opacity: 0.5;
+    }
+
+    50% {
+        transform: scale(1.1) rotate(180deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(0.85) rotate(360deg);
+        opacity: 0.5;
+    }
+}
+
+
+
+
+
+
+
+/* NEW CODE */
+
+#preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at center, #12315e 0%, #0b1220 55%, #050914 100%);
+    transition: opacity 0.7s ease, visibility 0.7s ease;
+    overflow: hidden;
+}
+
+#preloader::before {
+    content: "";
+    position: absolute;
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    border: 3px solid rgba(212, 175, 55, 0.15);
+    border-top-color: #d4af37;
+    border-right-color: #00c896;
+    animation: spinRing 1.1s linear infinite;
+    box-shadow: 0 0 45px rgba(212, 175, 55, 0.35);
+}
+
+#preloader::after {
+    content: "TRADING MADE EASY";
+    position: absolute;
+    margin-top: 270px;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 5px;
+    animation: fadeText 1.4s ease-in-out infinite;
+}
+
+#preloader-logo {
+    width: 145px;
+    height: 145px;
+    object-fit: contain;
+    border-radius: 50%;
+    position: relative;
+    z-index: 2;
+    animation: logoPulse 1.4s ease-in-out infinite;
+    filter: drop-shadow(0 0 25px rgba(212, 175, 55, 0.55));
+}
+
+#preloader.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+@keyframes spinRing {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes logoPulse {
+
+    0%,
+    100% {
+        transform: scale(0.92);
+        opacity: 0.85;
+    }
+
+    50% {
+        transform: scale(1.05);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeText {
+
+    0%,
+    100% {
+        opacity: 0.35;
+        letter-spacing: 4px;
+    }
+
+    50% {
+        opacity: 1;
+        letter-spacing: 6px;
+    }
+}
+
+@media (max-width: 480px) {
+    #preloader::before {
+        width: 160px;
+        height: 160px;
+    }
+
+    #preloader-logo {
+        width: 122px;
+        height: 122px;
+    }
+
+    #preloader::after {
+        margin-top: 235px;
+        font-size: 11px;
+    }
+}
