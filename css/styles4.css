@@ -1029,7 +1029,11 @@ select {
   border-top: 1px solid var(--border);
   padding: 3.5rem 0 2rem;
   margin-top: auto;
+  
 }
+
+
+
 
 .footer-grid {
   display: grid;

@@ -1972,3 +1972,54 @@ select {
     margin: 8px auto;
   }
 }
+
+#foot {
+  display: none;
+}
+
+@media (max-width: 480px) {
+  #foot {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr) auto;
+    gap: 16px;
+    padding: auto;
+    
+    /* gap: 16px; */
+
+  }
+
+  .footer-col {
+    display: none;
+  }
+
+  .footer-coll h4 {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--text);
+  }
+
+  .footer-coll a {
+    display: block;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 0.55rem;
+    text-decoration: none;
+  }
+
+  .footer-coll a:hover {
+    color: var(--accent);
+  }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+}
