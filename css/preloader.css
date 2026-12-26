@@ -1,7 +1,8 @@
-/* #preloader {
+#preloader {
     position: fixed;
     inset: 0;
-    /* background: #071a33; */
+background: #071a33; 
+
 background: black;
 display: flex;
 align-items: center;
